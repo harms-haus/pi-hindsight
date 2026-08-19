@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+test-artifacts/
+*.tgz
+.env
+.env.*
+.DS_Store

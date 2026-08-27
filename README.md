@@ -6,7 +6,7 @@ A Pi package that connects three tools to a Hindsight memory service:
 - `recall` runs Hindsight's TEMPR retrieval over semantic, keyword, graph, and temporal indexes.
 - `reflect` asks Hindsight's memory agent to reason over mental models, observations, and raw facts under the bank's mission, directives, and disposition.
 
-The package is a thin HTTP client. Hindsight owns extraction, indexing, retrieval, reranking, Memory Defense, and reflection.
+The package is a thin HTTP client. Hindsight owns extraction, indexing, retrieval, reranking, Memory Defense, and reflection. It also includes the `remembering` skill, which guides selective retrieval and end-of-task retention.
 
 ## Install
 
@@ -22,7 +22,7 @@ For a one-off session:
 pi -e /absolute/path/to/pi-hindsight
 ```
 
-Pi loads `src/index.ts` from the package manifest. Node.js 22 or newer is required.
+Pi loads `src/index.ts` and `skills/remembering` from the package manifest. Node.js 22 or newer is required.
 
 ## Configure
 
@@ -56,6 +56,12 @@ Set an environment override only when you want a temporary or machine-specific s
 export HINDSIGHT_BANK_ID=project-alpha
 pi -e /absolute/path/to/pi-hindsight
 ```
+
+## Skill
+
+### `remembering`
+
+Use this skill when storing or retrieving memories. It retrieves relevant facts before decisions, preserves contributors' guidance with attribution, and reviews memory candidates only after work is complete and verified. It retains durable preferences, provenance, successful patterns, and lessons rather than task logs, failed attempts, or blame.
 
 ## Tools
 
